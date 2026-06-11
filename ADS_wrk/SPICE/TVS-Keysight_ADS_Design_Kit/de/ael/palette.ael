@@ -1,0 +1,458 @@
+/*	                                         
+    New Palette Definition for Infineon Designkit	                
+*/	                                                                
+
+// SCHEMATIC	                                                        
+dk_define_palette_group(SCHEM_WIN,"analogRF_net",	                
+    "Infineon TVS Components ",                     //Palette Name	
+    "Infineon TVS Components Design Kit",           //Palette Label	
+    0,                                                //Position	
+
+    "Infineon_Include",                             //Item Label	
+    "Infineon Technologies Include",                //Item Label	
+    strcat(DESKIT_BITMAP_DIR,"Infineon_Include")    //Item Bitmap	
+   
+,
+
+   "DSL70", 
+   "2-line uni/bi-directional TVS array, Surge protection, SOT143 package, Key parameters: Vrwm=+/-mV/50V C=2.5pF typ Isurge=27.0A max",
+    strcat(DESKIT_BITMAP_DIR,"DSL70"),
+
+   "ESD101_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.5V C=0.1pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD101_B1_02EL"),
+
+   "ESD101_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.5V C=0.1pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD101_B1_02ELS"),
+
+   "ESD102_U1_02ELS", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=3.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD102_U1_02ELS"),
+
+   "ESD102_U4_05L", 
+   "4-line uni-directional TVS array, Low Capacitance ESD protection, TSLP-5-2 package, Key parameters: Vrwm=3.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD102_U4_05L"),
+
+   "ESD103_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-15V C=0.1pF typ Vesd=+/-10kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD103_B1_02EL"),
+
+   "ESD103_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-15V C=0.1pF typ Vesd=+/-10kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD103_B1_02ELS"),
+
+   "ESD105_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD105_B1_02EL"),
+
+   "ESD105_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD105_B1_02ELS"),
+
+   "ESD108_B1_CSP0201", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD108_B1_CSP0201"),
+
+   "ESD110_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-18.5V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD110_B1_02EL"),
+
+   "ESD110_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-18.5V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD110_B1_02ELS"),
+
+   "ESD112_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.3V C=0.23pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD112_B1_02EL"),
+
+   "ESD112_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.3V C=0.23pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD112_B1_02ELS"),
+
+   "ESD113_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-3.6V C=0.22pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD113_B1_02EL"),
+
+   "ESD113_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-3.6V C=0.22pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD113_B1_02ELS"),
+
+   "ESD114_U1_02EL", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSLP-2-19 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD114_U1_02EL"),
+
+   "ESD114_U1_02ELS", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD114_U1_02ELS"),
+
+   "ESD119_B1_W01005", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=0.2pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD119_B1_W01005"),
+
+   "ESD128_B1_W0201", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-18V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD128_B1_W0201"),
+
+   "ESD129_B1_W01005", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-18V C=0.25pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD129_B1_W01005"),
+
+   "ESD200_B1_CSP0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-16kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD200_B1_CSP0201"),
+
+   "ESD202_B1_CSP01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD202_B1_CSP01005"),
+
+   "ESD203_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD203_B1_02EL"),
+
+   "ESD203_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD203_B1_02ELS"),
+
+   "ESD204_B1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD204_B1_02EL"),
+
+   "ESD204_B1_02ELS", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD204_B1_02ELS"),
+
+   "ESD205_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=4.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD205_B1_02EL"),
+
+   "ESD206_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02EL"),
+
+   "ESD206_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02ELS"),
+
+   "ESD206_B1_02V", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, SC79 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02V"),
+
+   "ESD207_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD207_B1_02EL"),
+
+   "ESD207_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD207_B1_02ELS"),
+
+   "ESD208_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD208_B1_02EL"),
+
+   "ESD208_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD208_B1_02ELS"),
+
+   "ESD217_B1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=8.5pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD217_B1_02EL"),
+
+   "ESD218_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD218_B1_02EL"),
+
+   "ESD218_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD218_B1_02ELS"),
+
+   "ESD221_U1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=5.3V C=35.0pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD221_U1_02EL"),
+
+   "ESD231_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=3.5pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD231_B1_W0201"),
+
+   "ESD233_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=33.0pF typ Vesd=+/-19kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD233_B1_W0201"),
+
+   "ESD237_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-8V C=7.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD237_B1_W0201"),
+
+   "ESD241_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.5pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD241_B1_W0201"),
+
+   "ESD242_B1_W01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-3.3V C=6pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD242_B1_W01005"),
+
+   "ESD245_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-5.5V C=5.8pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD245_B1_W0201"),
+
+   "ESD246_B1_W01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=5.5pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD246_B1_W01005"),
+
+   "ESD249_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-18V C=4.2pF typ Vesd=+/-16kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD249_B1_W0201"),
+
+   "ESD24VS2U", 
+   "2-line uni-directional TVS array, Multi-purpose ESD protection, SOT23 package, Key parameters: Vrwm=24.0V C=48.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD24VS2U"),
+
+   "ESD300_B1_02LRH", 
+   "1-line bi-directional TVS diode, Surge protection, TSLP-2-17 package, Key parameters: Vrwm=+/-3.3V C=1.0pF typ Isurge=20.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD300_B1_02LRH"),
+
+   "ESD307_U1_02N", 
+   "1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=10.0V C=270.0pF typ Isurge=34.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD307_U1_02N"),
+
+   "ESD311_U1_02N", 
+   "1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=15.0V C=210.0pF typ Isurge=28.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD311_U1_02N"),
+
+   "ESD5V3U4RRS", 
+   "5-line uni-directional TVS array, Low Capacitance ESD protection, SOT363 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD5V3U4RRS"),
+
+   "ESD5V5U5ULC", 
+   "5-line uni-directional TVS array, Low Capacitance ESD protection, SC74 package, Key parameters: Vrwm=5.5V C=0.45pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD5V5U5ULC"),
+
+   "TVS3V3L4U", 
+   "4-line uni-directional TVS array, Surge protection, SC74 package, Key parameters: Vrwm=3.3V C=2.0pF typ Isurge=20.0A max",
+    strcat(DESKIT_BITMAP_DIR,"TVS3V3L4U")
+);
+	                                         
+                                                                        
+// LAYOUT	                                                        
+dk_define_palette_group(LAYOUT_WIN,"analogRF_net",	                
+    "Infineon TVS Components ",                     //Palette Name	
+    "Infineon TVS Components Design Kit",           //Palette Label	
+    0                                                 //Position	
+   
+,
+
+   "DSL70", 
+   "2-line uni/bi-directional TVS array, Surge protection, SOT143 package, Key parameters: Vrwm=+/-mV/50V C=2.5pF typ Isurge=27.0A max",
+    strcat(DESKIT_BITMAP_DIR,"DSL70"),
+
+   "ESD101_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.5V C=0.1pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD101_B1_02EL"),
+
+   "ESD101_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.5V C=0.1pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD101_B1_02ELS"),
+
+   "ESD102_U1_02ELS", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=3.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD102_U1_02ELS"),
+
+   "ESD102_U4_05L", 
+   "4-line uni-directional TVS array, Low Capacitance ESD protection, TSLP-5-2 package, Key parameters: Vrwm=3.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD102_U4_05L"),
+
+   "ESD103_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-15V C=0.1pF typ Vesd=+/-10kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD103_B1_02EL"),
+
+   "ESD103_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-15V C=0.1pF typ Vesd=+/-10kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD103_B1_02ELS"),
+
+   "ESD105_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD105_B1_02EL"),
+
+   "ESD105_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD105_B1_02ELS"),
+
+   "ESD108_B1_CSP0201", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=0.25pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD108_B1_CSP0201"),
+
+   "ESD110_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-18.5V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD110_B1_02EL"),
+
+   "ESD110_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-18.5V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD110_B1_02ELS"),
+
+   "ESD112_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-5.3V C=0.23pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD112_B1_02EL"),
+
+   "ESD112_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-5.3V C=0.23pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD112_B1_02ELS"),
+
+   "ESD113_B1_02EL", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-3.6V C=0.22pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD113_B1_02EL"),
+
+   "ESD113_B1_02ELS", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-3.6V C=0.22pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD113_B1_02ELS"),
+
+   "ESD114_U1_02EL", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSLP-2-19 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD114_U1_02EL"),
+
+   "ESD114_U1_02ELS", 
+   "1-line uni-directional TVS diode, Low Capacitance ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD114_U1_02ELS"),
+
+   "ESD119_B1_W01005", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=0.2pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD119_B1_W01005"),
+
+   "ESD128_B1_W0201", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-18V C=0.3pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD128_B1_W0201"),
+
+   "ESD129_B1_W01005", 
+   "1-line bi-directional TVS diode, Low Capacitance ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-18V C=0.25pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD129_B1_W01005"),
+
+   "ESD200_B1_CSP0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-16kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD200_B1_CSP0201"),
+
+   "ESD202_B1_CSP01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-12kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD202_B1_CSP01005"),
+
+   "ESD203_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD203_B1_02EL"),
+
+   "ESD203_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD203_B1_02ELS"),
+
+   "ESD204_B1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD204_B1_02EL"),
+
+   "ESD204_B1_02ELS", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD204_B1_02ELS"),
+
+   "ESD205_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=4.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD205_B1_02EL"),
+
+   "ESD206_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02EL"),
+
+   "ESD206_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02ELS"),
+
+   "ESD206_B1_02V", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, SC79 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD206_B1_02V"),
+
+   "ESD207_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD207_B1_02EL"),
+
+   "ESD207_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD207_B1_02ELS"),
+
+   "ESD208_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD208_B1_02EL"),
+
+   "ESD208_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD208_B1_02ELS"),
+
+   "ESD217_B1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=8.5pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD217_B1_02EL"),
+
+   "ESD218_B1_02EL", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD218_B1_02EL"),
+
+   "ESD218_B1_02ELS", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD218_B1_02ELS"),
+
+   "ESD221_U1_02EL", 
+   "1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=5.3V C=35.0pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD221_U1_02EL"),
+
+   "ESD231_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=3.5pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD231_B1_W0201"),
+
+   "ESD233_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=33.0pF typ Vesd=+/-19kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD233_B1_W0201"),
+
+   "ESD237_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-8V C=7.0pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD237_B1_W0201"),
+
+   "ESD241_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.5pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD241_B1_W0201"),
+
+   "ESD242_B1_W01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-3.3V C=6pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD242_B1_W01005"),
+
+   "ESD245_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-5.5V C=5.8pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD245_B1_W0201"),
+
+   "ESD246_B1_W01005", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=5.5pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD246_B1_W01005"),
+
+   "ESD249_B1_W0201", 
+   "1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-18V C=4.2pF typ Vesd=+/-16kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD249_B1_W0201"),
+
+   "ESD24VS2U", 
+   "2-line uni-directional TVS array, Multi-purpose ESD protection, SOT23 package, Key parameters: Vrwm=24.0V C=48.0pF typ Vesd=+/-30kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD24VS2U"),
+
+   "ESD300_B1_02LRH", 
+   "1-line bi-directional TVS diode, Surge protection, TSLP-2-17 package, Key parameters: Vrwm=+/-3.3V C=1.0pF typ Isurge=20.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD300_B1_02LRH"),
+
+   "ESD307_U1_02N", 
+   "1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=10.0V C=270.0pF typ Isurge=34.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD307_U1_02N"),
+
+   "ESD311_U1_02N", 
+   "1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=15.0V C=210.0pF typ Isurge=28.0A max",
+    strcat(DESKIT_BITMAP_DIR,"ESD311_U1_02N"),
+
+   "ESD5V3U4RRS", 
+   "5-line uni-directional TVS array, Low Capacitance ESD protection, SOT363 package, Key parameters: Vrwm=5.3V C=0.4pF typ Vesd=+/-15kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD5V3U4RRS"),
+
+   "ESD5V5U5ULC", 
+   "5-line uni-directional TVS array, Low Capacitance ESD protection, SC74 package, Key parameters: Vrwm=5.5V C=0.45pF typ Vesd=+/-25kV max",
+    strcat(DESKIT_BITMAP_DIR,"ESD5V5U5ULC"),
+
+   "TVS3V3L4U", 
+   "4-line uni-directional TVS array, Surge protection, SC74 package, Key parameters: Vrwm=3.3V C=2.0pF typ Isurge=20.0A max",
+    strcat(DESKIT_BITMAP_DIR,"TVS3V3L4U")
+);

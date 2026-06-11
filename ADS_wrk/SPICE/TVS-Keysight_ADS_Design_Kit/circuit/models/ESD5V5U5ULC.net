@@ -1,0 +1,116 @@
+
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode (Uni-directional TVS diode)
+;   Version 1.0 / 2015-02-04
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> <pin3_node> <pin4_node> <pin5_node> <pin6_node> ESD5V5U5ULC
+;
+;   Pin 1: Cathode line 1
+;   Pin 2: Anode (Common)
+;   Pin 3: Cathode line 2
+;   Pin 4: Cathode line 3
+;   Pin 5: Cathode line 4
+;   Pin 6: Cathode line 5
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature, temperature dependence as shown in datasheet)
+;       - capacitance(voltage) data (room temperature)
+;       - insertion loss (as shown in datasheet)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2015 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD5V5U5ULC ( _node1 _node2 _node3 _node4 _node5 _node6)
+esd5v5u5ulc_die:x1 _node11 _node1
+C:cp1 _node1 _node2 C=50e-15
+L:ls1 _node11 _node2 L=3771e-12
+;
+esd5v5u5ulc_die:x2 _node33 _node3
+C:cp2 _node3 _node2 C=50e-15
+L:ls2 _node33 _node2 L=3771e-12
+;
+esd5v5u5ulc_die:x3 _node44 _node4
+C:cp3 _node4 _node2 C=50e-15
+L:ls3 _node44 _node2 L=3771e-12
+;
+esd5v5u5ulc_die:x4 _node55 _node5
+C:cp4 _node5 _node2 C=50e-15
+L:ls4 _node55 _node2 L=3771e-12
+;
+esd5v5u5ulc_die:x5 _node66 _node6
+C:cp5 _node6 _node2 C=50e-15
+L:ls5 _node66 _node2 L=3771e-12
+;
+;
+;
+end esd5v5u5ulc
+define esd5v5u5ulc_die ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                  o---------o-----------------o
+;                  |         |                 |
+;                  |        ---                |
+;                  |        / \DS              |
+;                  |        ---                |
+;                  |         |                 |
+;                  |      24 o--------o        |
+;                  |         |        |        |
+;                  |         -        |        |
+;                  |        | |       |        |
+;                  |        | |      ---       |
+;                  |        | |      ---       |
+;                  |        | |       |        |
+;                  |         -        |        |
+;                  |         |        |        |
+;                  |      23 o--------o        |
+;                  |         |        |        |
+;                 ---       ---z     ---      ---
+;                 \ / DF    \ / DZ   / \DT    \ / DHC
+;                 ---       ---      ---      ---
+;                  |         |        |        |
+;                  |         |        |        |
+;                  o---------o--------o--------o
+;                            |
+;                            |
+;                            o 2
+;
+;DF  Diode modeling the forward mode
+;DS  Anti series diode to DZ reducing the capacitance
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+;DHC Diode to model the high current ESD (TLP) behavior
+ds:d1 _node24 _node1 Mode=1
+dz:d2 _node23 _node2 Mode=1
+dt:d3 _node2 _node23 Mode=1
+df:d4 _node1 _node2 Mode=1
+dhc:d5 _node1 _node25 Mode=1
+dhc_block:d6 _node2 _node25 Mode=1
+C:c1 _node24 _node23 C=9.329e-013
+R:r1 _node24 _node23 R=242.7
+model df Diode Is=3.044e-013 N=1.335 Rs=0.2713 Bv=100 Ibv=0.01 Cjo=1e-014 Vj=0.35 M=0.8 Fc=0.7 \
+      Tt=5.253e-007 Eg=1.043 Xti=0.09934 Tnom=25
+model ds Diode Is=1.043e-014 N=1 Rs=0 Bv=100 Ibv=0.001 Cjo=2.676e-013 Vj=1.85 M=0.5 Fc=0.5 \
+      Tt=7.82e-005 Eg=1.11 Xti=3 Tnom=25
+model dz Diode Is=1e-014 N=1 Rs=0 Bv=100 Ibv=1e-006 Cjo=2.676e-012 Vj=0.7222 M=0.2309 Fc=0.5 \
+      Tt=1.6e-011 Eg=0.8 Xti=1 Tnom=25
+model dt Diode Is=1.489e-012 N=36.52 Rs=1000 Bv=100 Ibv=0.002 Cjo=0 Vj=0.8211 M=0.3628 Fc=0.4937 \
+      Tt=0 Eg=10.72 Xti=3 Tnom=25
+model dhc Diode Is=1e-018 N=1 Rs=0.185 Bv=4.753 Ibv=0.001 Cjo=0 Tt=0 Eg=1.16 Xti=3 Tnom=25
+model dhc_block Diode Is=1e-015 N=1 Rs=0.001 Bv=100 Ibv=0.002 Cjo=0 Tt=0 Eg=1.11 Xti=3 Tnom=25
+end esd5v5u5ulc_die
+
+
+
+

@@ -1,0 +1,25 @@
+
+hpeesofsim (*) 510.shp Jul 22 2019, MINT version 5
+    (64-bit windows built: Mon Jul 22, 2019 22:53:59 +0000)
+
+Warning detected by hpeesofsim in LinearCollapse '_2_' during analysis.
+    LinearCollapse is disabled because there is 'DC' analysis present.
+Warning detected by hpeesofsim in topology check during circuit set up.
+    Number of nodes with only one device attached (topology corrected): 1
+    Number of nodes with no DC path to ground (topology corrected): 1
+
+
+SP SP1[1] <BJTPNP:trước PHTK:schematic>   freq=(0 Hz->10 GHz)
+Warning detected by hpeesofsim during SP analysis `SP1'.
+    Data in the Touchstone file `E:/SCT/BFP/S2P/BFP760_VCE_2.0V_IC_22mA.s2p'
+    does not cover the requested value of `freq'.
+    Therefore, the required data was obtained by extrapolation.
+
+
+DC DC1[1] <BJTPNP:trước PHTK:schematic>  
+.
+DC convergence achieved in 30 iterations.
+
+Resource usage:
+  Total stopwatch time     =     0.46 seconds.
+

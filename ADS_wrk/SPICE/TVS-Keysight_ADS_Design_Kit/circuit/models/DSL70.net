@@ -1,0 +1,93 @@
+; Translated with ADS Netlist Translator (*) 410.shp Mar  8 2014
+;******************************************************************
+
+
+;
+;     INFINEON SPICE MODEL LIBRARY for TVS DIODES
+;
+;     Version 2.2
+;     Date 2017/04/24
+;
+;     Copyright (C) 2017 by Infineon Technologies AG, Neubiberg, Germany
+;     all rights reserved
+;
+;
+;     This library contains the following TVS diode models:
+;
+;     DSL70               ESD119_B1_W01005    ESD218_B1_02EL
+;     ESD101_B1_02EL      ESD128_B1_W0201     ESD218_B1_02ELS
+;     ESD101_B1_02ELS     ESD129_B1_W01005    ESD221_U1_02EL
+;     ESD102_U1_02ELS     ESD200_B1_CSP0201   ESD231_B1_W0201
+;     ESD102_U4_05L       ESD202_B1_CSP01005  ESD233_B1_W0201
+;     ESD103_B1_02EL      ESD203_B1_02EL      ESD237_B1_W0201
+;     ESD103_B1_02ELS     ESD203_B1_02ELS     ESD241_B1_W0201
+;     ESD105_B1_02EL      ESD204_B1_02EL      ESD242_B1_W01005
+;     ESD105_B1_02ELS     ESD204_B1_02ELS     ESD245_B1_W0201
+;     ESD108_B1_CSP0201   ESD205_B1_02EL      ESD246_B1_W01005
+;     ESD110_B1_02EL      ESD206_B1_02EL      ESD249_B1_W0201
+;     ESD110_B1_02ELS     ESD206_B1_02ELS     ESD24VS2U
+;     ESD112_B1_02EL      ESD206_B1_02V       ESD300_B1_02LRH
+;     ESD112_B1_02ELS     ESD207_B1_02EL      ESD307_U1_02N
+;     ESD113_B1_02EL      ESD207_B1_02ELS     ESD311_U1_02N
+;     ESD113_B1_02ELS     ESD208_B1_02EL      ESD5V3U4RRS
+;     ESD114_U1_02EL      ESD208_B1_02ELS     ESD5V5U5ULC
+;     ESD114_U1_02ELS     ESD217_B1_02EL      TVS3V3L4U
+;
+;******************************************************************
+
+
+
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode DSL70 (2-line rail-to-rail TVS ESD protection diode)
+;   Version 1.0 / 2014-11-10
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> <pin3_node> <pin4_node> DSL70
+;   Pin1: GND
+;   Pin2/3: I/O line to be protected
+;   Pin4: Vcc
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - 8/20us surge clamping data (room temperature).
+;   The model includes the IEC61000-4-6 surge clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2014 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define DSL70 ( _node10 _node20 _node30 _node40)
+C:c1 _node1 _node4 C=145f
+C:c2 _node1 _node2 C=2f
+C:c3 _node2 _node3 C=2f
+C:c4 _node3 _node4 C=88f
+;
+L:l1 _node1 _node10 L=20p
+L:l2 _node2 _node20 L=10p
+L:l3 _node3 _node30 L=10p
+L:l4 _node4 _node40 L=10p
+;
+dsl70_die:x1 _node1 _node2
+dsl70_die:x2 _node1 _node3
+dsl70_die:x3 _node2 _node4
+dsl70_die:x4 _node3 _node4
+;
+end dsl70
+define dsl70_die ( _node1 _node2)
+L:l1 _node10 _node2 L=1e-009
+dmain:ddmain _node1 _node10 Mode=1
+model dmain Diode Is=1.85e-013 Rs=0.1469 N=1.305 Bv=70 Ibv=0.001 Cjo=1.908e-012 Vj=0.12 M=0.096 \
+      Tt=1.25e-007 Tnom=25
+end dsl70_die
+
+
+
+

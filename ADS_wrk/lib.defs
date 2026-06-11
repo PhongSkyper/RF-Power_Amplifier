@@ -1,0 +1,13 @@
+INCLUDE $HPEESOF_DIR/oalibs/analog_rf.defs
+INCLUDE ../BFP650/Infineon_RF/lib.defs
+INCLUDE $HOME/Infineon_RF/lib.defs
+DEFINE Untitled_lib Untitled_lib
+ASSIGN Untitled_lib libMode shared
+DEFINE Untitled1_lib Untitled1_lib
+ASSIGN Untitled1_lib libMode shared
+INCLUDE SPICE/TVS-Keysight_ADS_Design_Kit/lib.defs
+DEFINE CG2H40010_200mA_lib CG2H40010_200mA_lib
+ASSIGN CG2H40010_200mA_lib libMode shared
+DEFINE BJTPNP BJTPNP
+ASSIGN BJTPNP libMode shared
+INCLUDE BJTPNP/Infineon_RF/lib.defs

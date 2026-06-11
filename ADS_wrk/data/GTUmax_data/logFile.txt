@@ -1,0 +1,51 @@
+
+hpeesofsim (*) 510.shp Jul 22 2019, MINT version 5
+    (64-bit windows built: Mon Jul 22, 2019 22:53:59 +0000)
+
+Warning detected by hpeesofsim in LinearCollapse '_61_' during analysis.
+    LinearCollapse is disabled because there is 'DC' analysis present.
+Warning detected by hpeesofsim during circuit set up.
+    Capacitor `C1' C=0.001 is unusually large.
+
+DC DC1[1] <BJTPNP:GTUmax:schematic>  
+.
+DC convergence achieved in 46 iterations.
+
+SP SP1[1] <BJTPNP:GTUmax:schematic>   freq=(0 Hz->10 GHz)
+
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression ` Power_Gain_dB = Pdel_dBm - Pin_dBm'
+        I_In_I
+        I_Load
+        V_In
+        Vout
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `Pin_dBm = 10*log10(P_in_Watts) + 30'
+        I_In_I
+        V_In
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `Pdc = real(IDC.I[0] * VDC[0])'
+        IDC.I
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `PAE = 100 * (Pdel_W - P_in_Watts) / Pdc'
+        IDC.I
+        I_In_I
+        I_Load
+        V_In
+        Vout
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `P_in_Watts = 0.5 * real(V_In[1] * conj(I_In_I[1]))'
+        I_In_I
+        V_In
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `Pdel_dBm = 10*log10(Pdel_W) + 30'
+        I_Load
+        Vout
+Warning detected by hpeesofsim during circuit set up.
+    Unable to resolve variable(s) or functions(s) in expression `Pdel_W = 0.5 * real(Vout * conj(I_Load))'
+        I_Load
+        Vout
+
+Resource usage:
+  Total stopwatch time     =     1.05 seconds.
+

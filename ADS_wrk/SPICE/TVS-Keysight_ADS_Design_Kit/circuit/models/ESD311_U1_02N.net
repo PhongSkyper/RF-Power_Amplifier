@@ -1,0 +1,81 @@
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD311_U1_02N (Uni-directional TVS diode)
+;   Version 1.0 / 2014-11-10
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD311_U1_02N
+;
+;       Pin1: Anode
+;       Pin2: Cathode
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature, 85°C, 125°C)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - Surge test IEC 61000-4-5 (room temperature).
+;   The model includes the Surge clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2014 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD311_U1_02N ( _node1 _node2)
+;
+;
+esd311_u1_02n_die:x1 _node1 _node12
+L:l1 _node12 _node2 L=4e-10
+;
+end esd311_u1_02n
+define esd311_u1_02n_die ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                  o---------o---------------o
+;                  |         |               |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |               |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |         |       |
+;                  |                     |
+;                  |         |           |
+;                 ---       ---     ---
+;                 \ / DF    \ / DREC    \ / DHC
+;                 ---       ---     ---
+;                  |         |       |
+;                  |         |       |
+;                  o---------o---------------o
+;                            |
+;                            |
+;                            o 2
+;
+;DF  Diode modeling the forward mode
+;DREC Recombination current for forward and reverse mode
+;DHC Diode to model the breakdown & clamping characteristics of the device in ESD regime
+drec:d3 _node1 _node2 Mode=1
+df:d4 _node1 _node2 Mode=1
+dhc:d5 _node1 _node2 Mode=1
+model df Diode Is=3.966e-015 N=1.044 Rs=0.1756 Bv=100 Ibv=0.001 Cjo=2.11e-010 Vj=0.6058 M=0.3334 \
+      Fc=0.5 Tt=6.956e-012 Eg=1.006 Xti=6.575 Tnom=25
+model drec Diode Is=1.5e-011 N=3 Rs=500 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=2.5 \
+      Xti=6 Tnom=25
+model dhc Diode Is=1e-015 N=1 Rs=0.3207 Bv=20.17 Ibv=0.001 Cjo=0 Tt=0 Eg=1.16 Xti=3 Tnom=25
+end esd311_u1_02n_die
+
+
+
+

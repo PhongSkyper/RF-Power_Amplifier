@@ -1,0 +1,847 @@
+
+hpeesofsim (*) 510.shp Jul 22 2019, MINT version 5
+    (64-bit windows built: Mon Jul 22, 2019 22:53:59 +0000)
+
+
+CT X1.X1.SweepOuter[1] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>   X1.X1.imag_indexs11=(-202.021e-03->707.07e-03)
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=-202.021e-03  X1.X1.real_indexs11=(-64.4466e-03->352.151e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+    Number of tones:   1.
+    Number of frequencies:   10.
+    Number of time samples:  32.
+    Number of HB equations (problem size): 418.
+    Auto mode: on.
+    Convergence mode: Auto.
+    Linear solver: direct.
+Warning detected by hpeesofsim during HB analysis `X1.HB1'.
+    Noise data in the Touchstone file `E:/sct/ads_wrk/bjtpnp/infineon_rf/circuit/data/BFP410_w_noise_VCE_2.0V_IC_20mA.s2p'
+    does not cover the current value of `freq'. Therefore, if noise
+    simulation is requested the data will be obtained by extrapolation.
+Warning detected by hpeesofsim during HB analysis `X1.HB1'.
+    Data in the Touchstone file `E:/sct/ads_wrk/bjtpnp/infineon_rf/circuit/data/BFP410_w_noise_VCE_2.0V_IC_20mA.s2p'
+    does not cover the requested value of `freq'.
+    Therefore, the required data was obtained by extrapolation.
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.48714 pA  	100.0             
+Warning detected by hpeesofsim during HB analysis `X1.HB1'.
+    The DC (0 Hz) value has not been specified in the Touchstone file
+    'E:/sct/ads_wrk/bjtpnp/infineon_rf/circuit/data/BFP410_w_noise_VCE_2.0V_IC_20mA.s2p'.
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	125.708 mA  	100.0             
+1.0 	2.83545 pA  	100.0	1.50715 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	126.981 mA  	100.0             
+1.0 	3.65741 pA  	100.0	810.954 fV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	128.173 mA  	100.0             
+1.0 	2.06158 pA  	100.0	216.253 fV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	129.279 mA  	100.0             
+1.0 	2.85627 pA  	100.0	4.77118 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	130.291 mA  	100.0             
+1.0 	4.11583 pA  	100.0	5.5463 pV    
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	131.205 mA  	100.0             
+1.0 	3.23704 pA  	100.0	1.82813 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	132.014 mA  	100.0             
+1.0 	1.52836 pA  	100.0	3.24424 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	132.713 mA  	100.0             
+1.0 	1.7678 pA   	100.0	3.73646 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[1/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	133.298 mA  	100.0             
+1.0 	5.45615 pA  	100.0	3.59436 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=-101.011e-03  X1.X1.real_indexs11=(-209.719e-03->497.424e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	1.62258 A   	100.0             
+1.0 	4.39523 pA  	100.0	1.32392 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	213.662 mA  	100.0             
+1.0 	3.09146 pA  	100.0	2.84879 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	218.476 mA  	100.0             
+1.0 	2.98034 pA  	100.0	5.03218 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	222.954 mA  	100.0             
+1.0 	4.89525 pA  	100.0	1.63706 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	227.03 mA   	100.0             
+1.0 	3.01563 pA  	100.0	2.25628 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	230.64 mA   	100.0             
+1.0 	4.95759 pA  	100.0	8.50166 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	233.722 mA  	100.0             
+1.0 	1.33453 pA  	100.0	8.15627 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	236.216 mA  	100.0             
+1.0 	3.53781 pA  	100.0	2.48636 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	238.072 mA  	100.0             
+1.0 	1.92032 pA  	100.0	10.9926 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[2/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	239.245 mA  	100.0             
+1.0 	4.16944 pA  	100.0	11.7687 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=-960.777e-09  X1.X1.real_indexs11=(-287.693e-03->575.397e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	2.37407 A   	100.0             
+1.0 	8.12453 pA  	100.0	37.0661 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	263.865 mA  	100.0             
+1.0 	1.86279 pA  	100.0	8.33627 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	272.455 mA  	100.0             
+1.0 	2.24468 pA  	100.0	6.35325 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	280.509 mA  	100.0             
+1.0 	988.3 fA    	100.0	973.365 fV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	287.856 mA  	100.0             
+1.0 	1.21 pA     	100.0	3.10886 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	294.318 mA  	100.0             
+1.0 	5.14646 pA  	100.0	7.01613 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	299.722 mA  	100.0             
+1.0 	4.46754 pA  	100.0	3.59254 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	303.903 mA  	100.0             
+1.0 	2.07826 pA  	100.0	1.37008 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	306.72 mA   	100.0             
+1.0 	3.01716 pA  	100.0	14.8248 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[3/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	308.059 mA  	100.0             
+1.0 	3.00312 pA  	100.0	3.88607 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=101.009e-03  X1.X1.real_indexs11=(-332.638e-03->620.343e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	2.88066 A   	100.0             
+1.0 	5.00478 pA  	100.0	12.9108 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	296.785 mA  	100.0             
+1.0 	3.57092 pA  	100.0	9.58659 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	308.962 mA  	100.0             
+1.0 	3.14304 pA  	100.0	5.84688 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	320.514 mA  	100.0             
+1.0 	5.31763 pA  	100.0	12.8099 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	331.14 mA   	100.0             
+1.0 	3.36509 pA  	100.0	9.05971 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	340.518 mA  	100.0             
+1.0 	2.61599 pA  	100.0	12.9808 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	348.321 mA  	100.0             
+1.0 	5.65681 pA  	100.0	6.242 pV     
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	354.239 mA  	100.0             
+1.0 	2.34002 pA  	100.0	26.8624 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	358.003 mA  	100.0             
+1.0 	2.91952 pA  	100.0	9.36032 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[4/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	359.41 mA   	100.0             
+1.0 	6.18829 pA  	100.0	1.13299 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=202.019e-03  X1.X1.real_indexs11=(-353.59e-03->641.295e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.25197 A   	100.0             
+1.0 	11.9572 pA  	100.0	52.1278 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	317.727 mA  	100.0             
+1.0 	1.1299 pA   	100.0	3.14482 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	332.967 mA  	100.0             
+1.0 	1.97811 pA  	100.0	958.362 fV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	347.606 mA  	100.0             
+1.0 	2.043 pA    	100.0	21.4617 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	361.221 mA  	100.0             
+1.0 	846.156 fA  	100.0	6.17807 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	373.343 mA  	100.0             
+1.0 	2.36089 pA  	100.0	2.9148 pV    
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	383.483 mA  	100.0             
+1.0 	3.50882 pA  	100.0	6.33435 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	391.166 mA  	100.0             
+1.0 	5.56501 pA  	100.0	2.82192 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	395.978 mA  	100.0             
+1.0 	3.39242 pA  	100.0	37.2472 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[5/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	397.604 mA  	100.0             
+1.0 	3.79906 pA  	100.0	11.7405 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=303.029e-03  X1.X1.real_indexs11=(-353.59e-03->641.295e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.51216 A   	100.0             
+1.0 	7.02575 pA  	100.0	4.58637 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	328.375 mA  	100.0             
+1.0 	1.52128 pA  	100.0	4.19282 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	345.801 mA  	100.0             
+1.0 	6.06649 pA  	100.0	17.7613 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	362.738 mA  	100.0             
+1.0 	3.80913 pA  	100.0	11.4887 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	378.681 mA  	100.0             
+1.0 	2.93101 pA  	100.0	2.89237 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	393.051 mA  	100.0             
+1.0 	3.97416 pA  	100.0	32.3874 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	405.229 mA  	100.0             
+1.0 	3.80769 pA  	100.0	1.42991 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	414.597 mA  	100.0             
+1.0 	8.15545 pA  	100.0	10.4522 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	420.603 mA  	100.0             
+1.0 	2.58513 pA  	100.0	23.9588 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[6/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	422.822 mA  	100.0             
+1.0 	3.25415 pA  	100.0	48.2384 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=404.039e-03  X1.X1.real_indexs11=(-332.638e-03->620.343e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.65559 A   	100.0             
+1.0 	9.47705 pA  	100.0	29.3357 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	328.412 mA  	100.0             
+1.0 	1.87616 pA  	100.0	17.7859 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	346.715 mA  	100.0             
+1.0 	5.21886 pA  	100.0	1.24522 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	364.684 mA  	100.0             
+1.0 	7.22785 pA  	100.0	46.7168 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	381.798 mA  	100.0             
+1.0 	3.60199 pA  	100.0	17.8039 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	397.452 mA  	100.0             
+1.0 	2.7928 pA   	100.0	36.8727 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	410.976 mA  	100.0             
+1.0 	3.7483 pA   	100.0	6.45323 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	421.69 mA   	100.0             
+1.0 	3.16142 pA  	100.0	37.1073 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	428.962 mA  	100.0             
+1.0 	5.08749 pA  	100.0	42.5282 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[7/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	432.282 mA  	100.0             
+1.0 	10.834 pA   	100.0	45.7428 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=505.05e-03  X1.X1.real_indexs11=(-287.693e-03->575.397e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.64755 A   	100.0             
+1.0 	4.30383 pA  	100.0	87.7188 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	315.101 mA  	100.0             
+1.0 	1.27016 pA  	100.0	8.72167 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	332.39 mA   	100.0             
+1.0 	1.58421 pA  	100.0	28.0541 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	349.477 mA  	100.0             
+1.0 	8.00791 pA  	100.0	3.69853 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	365.923 mA  	100.0             
+1.0 	2.2348 pA   	100.0	12.7947 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	381.208 mA  	100.0             
+1.0 	3.46087 pA  	100.0	52.6926 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	394.75 mA   	100.0             
+1.0 	2.69572 pA  	100.0	44.2897 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	405.942 mA  	100.0             
+1.0 	8.2012 pA   	100.0	43.9721 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	414.194 mA  	100.0             
+1.0 	5.29025 pA  	100.0	12.3241 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[8/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	419.002 mA  	100.0             
+1.0 	6.99093 pA  	100.0	7.76279 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=606.06e-03  X1.X1.real_indexs11=(-209.719e-03->497.424e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	3.39847 A   	100.0             
+1.0 	8.08886 pA  	100.0	199.511 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	280.035 mA  	100.0             
+1.0 	2.97863 pA  	100.0	7.93722 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	293.532 mA  	100.0             
+1.0 	1.87318 pA  	100.0	26.0934 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	306.894 mA  	100.0             
+1.0 	2.22873 pA  	100.0	14.9505 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	319.855 mA  	100.0             
+1.0 	4.06668 pA  	100.0	5.32698 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	332.109 mA  	100.0             
+1.0 	4.23439 pA  	100.0	5.20292 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	343.308 mA  	100.0             
+1.0 	2.85353 pA  	100.0	3.63874 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	353.087 mA  	100.0             
+1.0 	4.74657 pA  	100.0	44.4885 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	361.073 mA  	100.0             
+1.0 	4.66061 pA  	100.0	31.4151 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[9/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	366.922 mA  	100.0             
+1.0 	6.28982 pA  	100.0	19.6969 pV   
+
+CT X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>  X1.X1.imag_indexs11=707.07e-03  X1.X1.real_indexs11=(-64.4466e-03->352.151e-03)
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[1/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	2.63601 A   	100.0             
+1.0 	18.0311 pA  	100.0	105.081 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[2/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	188.245 mA  	100.0             
+1.0 	3.52354 pA  	100.0	3.00927 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[3/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	193.718 mA  	100.0             
+1.0 	2.63865 pA  	100.0	8.34268 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[4/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	199.109 mA  	100.0             
+1.0 	4.52742 pA  	100.0	32.5931 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[5/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	204.368 mA  	100.0             
+1.0 	2.20934 pA  	100.0	10.2291 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[6/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	209.444 mA  	100.0             
+1.0 	1.9825 pA   	100.0	4.29559 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[7/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	214.28 mA   	100.0             
+1.0 	1.59874 pA  	100.0	9.28443 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[8/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	218.815 mA  	100.0             
+1.0 	5.44327 pA  	100.0	474.855 fV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[9/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	222.988 mA  	100.0             
+1.0 	7.24891 pA  	100.0	7.28768 pV   
+
+HB X1.X1.SweepOuter[1].X1.X1.SweepInner[10/10].X1.HB1[10/10] <BJTPNP:HB1Tone_LoadPull_ClassAB:schematic>
+------------------------------------------------------------------------------
+Newton solver:					
+Iter	KCL residual	Damp %	Sol update
+------------------------------------------------------------------------------
+0.0*	226.736 mA  	100.0             
+1.0 	8.30215 pA  	100.0	40.9579 pV   
+
+Resource usage:
+  Total stopwatch time     =     0.62 seconds.
+

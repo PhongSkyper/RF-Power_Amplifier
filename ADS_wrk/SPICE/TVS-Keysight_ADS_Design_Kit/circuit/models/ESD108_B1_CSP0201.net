@@ -1,0 +1,98 @@
+
+
+
+;************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD108_B1_CSP0201 (Bi-directional TVS diode)
+;   Version 2.0 / 2013-11-21
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD108_B1_CSP0201
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - S-Parameter data (0V bias, 10 MHz - 40 GHz10room temperature)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2013 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD108_B1_CSP0201 ( _node1 _node2)
+esd108_b1_csp0201_uni:x1 _node1 _node10
+esd108_b1_csp0201_uni:x2 _node2 _node10
+;
+end esd108_b1_csp0201
+define esd108_b1_csp0201_uni ( _node1 _node2)
+;       single diode subcircuit SD
+;       note: n - substrate
+;
+;                            o 1
+;                            |
+;                  o---------o-------------------o
+;                  |         |               |
+;                  |        ---          |
+;                  |        / \DS        |
+;                  |        ---          |
+;                  |         |           |
+;                  |      24 o--------o      |
+;                  |         |        |      |
+;                  |         -        |      |
+;                  |        | |       |      |
+;                  |        | |      ---     |
+;                  |        | |      ---     |
+;                  |        | |       |      |
+;                  |         -        |      |
+;                  |         |        |      |
+;                  |      23 o--------o      |
+;                  |         |        |      |
+;                 ---       ---z     ---    ---
+;                 \ / DF    \ / DZ   / \DT  \ / DHC
+;                 ---       ---      ---    ---
+;                  |         |        |      |
+;                  |         |        |      |
+;                  o---------o--------o----------o
+;                            |
+;                            |
+;                            o 2
+;
+;DF  Diode modeling the forward mode
+;DS  Anti series diode to DZ reducing the capacitance
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+;DHC Diode to model the tlp HC behavior
+; diode call syntax: instance, anode(+), cathode(-), modelname
+ds:d1 _node24 _node11 Mode=1
+dz:d2 _node23 _node2 Mode=1
+dt:d3 _node2 _node23 Mode=1
+df:d4 _node11 _node2 Mode=1
+dhc:d5 _node11 _node2 Mode=1
+C:cp _node1 _node2 C=1e-014
+L:ls _node1 _node11 L=1e-012
+C:c1 _node24 _node234 C=1.2e-012
+R:r1 _node24 _node234 R=110
+C:c2 _node234 _node23 C=1.675e-012
+R:r2 _node234 _node23 R=24
+model df Diode Is=6e-016 N=1 Rs=0.7 Bv=100 Ibv=0.001 Cjo=5e-014 Vj=0.1854 M=0.5 Fc=0.5 Tt=5e-006 \
+      Eg=1.1 Xti=3 Tnom=25
+model ds Diode Is=1e-013 N=1 Rs=1 Bv=100 Ibv=0.001 Cjo=4.8e-013 Vj=0.8 M=0.5 Fc=0.5 Tt=3e-006 \
+      Eg=1.11 Xti=3 Tnom=25
+model dz Diode Is=1e-016 N=1 Rs=2 Bv=100 Ibv=1e-006 Cjo=4.8e-012 Vj=0.7 M=0.12 Fc=0.5 Tt=0 Eg=1.11 \
+      Xti=3 Tnom=25
+model dt Diode Is=5e-013 N=40 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=18 Xti=10 \
+      Tnom=25
+model dhc Diode Is=1e-018 N=1 Rs=0.47 Bv=6.523 Ibv=0.002 Cjo=0 Tt=0 Tnom=25
+;
+end esd108_b1_csp0201_uni
+
+
+
+

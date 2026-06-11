@@ -1,0 +1,106 @@
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode TVS3V3L4U (Uni-directional TVS array)
+;   Version 1.0 / 2015-04-24
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> <pin3_node> <pin4_node> <pin5_node> <pin6_node> TVS3V3L4U
+;
+;   Pin 1: Cathode line 1
+;   Pin 2: Anode (Common)
+;   Pin 3: Cathode line 2
+;   Pin 4: Cathode line 3
+;   Pin 5: N.C.
+;   Pin 6: Cathode line 4
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - IEC61000-4-5 Surge clamping data (8/20us pulse, room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2015 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define TVS3V3L4U ( _node1 _node2 _node3 _node4 _node5 _node6)
+tvs3v3l4u_die:x1 _node11 _node1
+L:ls1 _node11 _node2 L=197.5p
+C:c1 _node1 _node2 C=19.86f
+;
+tvs3v3l4u_die:x2 _node33 _node3
+L:ls2 _node33 _node2 L=197.5p
+C:c2 _node3 _node2 C=19.86f
+;
+tvs3v3l4u_die:x3 _node44 _node4
+L:ls3 _node44 _node2 L=197.5p
+C:c3 _node4 _node2 C=19.86f
+;
+tvs3v3l4u_die:x4 _node66 _node6
+L:ls4 _node66 _node2 L=197.5p
+C:c4 _node6 _node2 C=19.86f
+;
+R:r1 _node5 _node2 R=1M
+;
+end tvs3v3l4u
+define tvs3v3l4u_die ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                  o---------o-------------------o
+;                  |         |           |
+;                  |        ---          |
+;                  |        / \DS                |
+;                  |        ---          |
+;                  |         |           |
+;                  |      24 o--------o      |
+;                  |         |        |      |
+;                  |         -        |          |
+;                  |        | |       |          |
+;                  |        | |      ---         |
+;                  |        | |      ---         |
+;                  |        | |       |          |
+;                  |         -        |          |
+;                  |         |        |          |
+;                  |      23 o--------o      |
+;                  |         |        |          |
+;                 ---       ---z     ---        ---
+;                 \ / DF    \ / DZ   / \DT  \ / DHC
+;                 ---       ---      ---        ---
+;                  |         |        |      |
+;                  |         |        |      |
+;                  o---------o--------o----------o
+;                            |
+;                            |
+;                            o 2
+;
+;DF  Diode modeling the forward mode
+;DS  Anti series diode to DZ reducing the capacitance
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+;DHC Diode to model the high current Surge behavior
+ds:d1 _node24 _node1 Mode=1
+dz:d2 _node23 _node2 Mode=1
+dt:d3 _node2 _node23 Mode=1
+df:d4 _node1 _node2 Mode=1
+dhc:d5 _node1 _node25 Mode=1
+dhc_block:d6 _node2 _node25 Mode=1
+C:c1 _node24 _node23 C=1.47e-013
+R:r1 _node24 _node23 R=5
+model df Diode Is=1.337e-015 N=1.038 Rs=0.1993 Bv=100 Ibv=0.001 Cjo=5e-013 Vj=0.8 M=0.3 Fc=0.5 \
+      Tt=1e-007 Eg=1.043 Xti=0.09934 Tnom=25
+model ds Diode Is=1e-014 N=1 Rs=0.01 Bv=100 Ibv=0.001 Cjo=2.458e-012 Vj=0.7 M=0.09633 Fc=0.5 \
+      Tt=1.061e-006 Eg=1.11 Xti=3 Tnom=25
+model dz Diode Is=1.167e-015 N=1 Rs=0.01 Bv=100 Ibv=0.001 Cjo=1.966e-011 Vj=0.7 M=0.2287 Fc=0.5 \
+      Tt=1e-011 Eg=1.11 Xti=3 Tnom=25
+model dt Diode Is=2.581e-010 N=34 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.368 Fc=0.5 Tt=0 Eg=14 \
+      Xti=3 Tnom=25
+model dhc Diode Is=1e-018 N=1 Rs=0.1779 Bv=3.052 Ibv=0.001 Cjo=0 Tt=0 Eg=1.16 Xti=3 Tnom=25
+model dhc_block Diode Is=2.519e-018 N=1 Rs=0 Bv=17.81 Ibv=0.001 Cjo=0 Tt=0 Eg=1.11 Xti=3 Tnom=25
+end tvs3v3l4u_die

@@ -1,0 +1,78 @@
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode (Uni-directional TVS diode)
+;   Version 2.1 / 2015-06-30
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> <pin3_node> <pin4_node> <pin5_node> <pin6_node> ESD5V3U4RRS
+;
+;   Pin 1: Cathode line 1
+;   Pin 2: Common VCC
+;   Pin 3: Cathode line 2
+;   Pin 4: Cathode line 3
+;   Pin 5: Common Ground
+;   Pin 6: Cathode line 4
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model's reverse tunneling current is unphysical for T > 135°C.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2015 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD5V3U4RRS ( _node1 _node2 _node3 _node4 _node5 _node6)
+esd5v3u4rrs_die:x1 _node1 _node2 _node11
+C:cp1 _node1 _node5 C=18.93e-15
+L:ls1 _node11 _node5 L=357.3e-12
+;*
+esd5v3u4rrs_die:x2 _node3 _node2 _node22
+C:cp2 _node3 _node5 C=18.93e-15
+L:ls2 _node22 _node5 L=357.3e-12
+;*
+esd5v3u4rrs_die:x3 _node4 _node2 _node33
+C:cp3 _node4 _node5 C=18.93e-15
+L:ls3 _node33 _node5 L=357.3e-12
+;*
+esd5v3u4rrs_die:x4 _node6 _node2 _node44
+C:cp4 _node6 _node5 C=18.93e-15
+L:ls4 _node44 _node5 L=357.3e-12
+;*
+end esd5v3u4rrs
+define esd5v3u4rrs_die ( _node1 _node2 _node5)
+R:r1 _node5 _node1 R=1e12
+df:d1 _node5 _node1 Mode=1
+R:r3 _node1 _node2 R=1e12
+ds:d3 _node1 _node2 Mode=1
+R:r4 _node2 _node55 R=1e12
+dt:d4 _node2 _node55 Mode=1
+rmod:r10 _node55 _node5 R=4e+009
+R:r5 _node2 _node5 R=1e12
+dhc2:d5 _node2 _node5 Mode=1
+R:r6 _node5 _node2 R=1e12
+dz:d6 _node5 _node2 Mode=1
+;
+model rmod R_Model TC1=-0.0186 TC2=9e-005 Tnom=25
+model df Diode Is=5.293e-014 N=1.277 Rs=0.255 Bv=100 Ibv=0.001 Cjo=6e-014 Vj=0.5 M=0.9 Fc=0.2 \
+      Tt=1e-017 Eg=1.11 Xti=3 Tnom=25
+model dz Diode Is=3.533e-015 N=1 Rs=2.8404 Bv=8 Ibv=0.00025 Cjo=1.065e-012 Vj=0.8 M=0.1 Fc=0.5 \
+      Tt=1e-011 Eg=1.11 Xti=3 Tnom=25
+model dt Diode Is=9.458e-015 N=1 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Vj=0.5 M=0.5 Fc=0.5 Tt=0 Eg=1.11 \
+      Xti=3 Tnom=25
+model dhc2 Diode Is=1.784e-020 N=10.32 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Tt=0 Eg=9 Xti=3 Tnom=25
+model ds Diode Is=1.023e-015 N=0.5712 Rs=0.5 Bv=100 Ibv=0.1 Cjo=4.261e-013 Vj=0.8 M=0.4003 \
+      Fc=0.5 Tt=1e-011 Eg=1.11 Xti=3 Tnom=25
+end esd5v3u4rrs_die
+
+
+
+

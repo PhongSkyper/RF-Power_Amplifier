@@ -1,0 +1,15 @@
+
+hpeesofsim (*) 510.shp Jul 22 2019, MINT version 5
+    (64-bit windows built: Mon Jul 22, 2019 22:53:59 +0000)
+
+
+SP SP1[1] <ADS_lib:Test2:schematic>   freq=(1 GHz->10 GHz)
+Warning detected by hpeesofsim during SP analysis `SP1'.
+    Data in the Touchstone file `E:/SCT/ADS_wrk/s2p/CG2H40010_500mA.s2p'
+    does not cover the requested value of `freq'.
+    Therefore, the required data was obtained by extrapolation.
+
+
+Resource usage:
+  Total stopwatch time     =     0.49 seconds.
+

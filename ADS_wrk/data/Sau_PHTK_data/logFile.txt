@@ -1,0 +1,19 @@
+
+hpeesofsim (*) 510.shp Jul 22 2019, MINT version 5
+    (64-bit windows built: Mon Jul 22, 2019 22:53:59 +0000)
+
+
+4 spare nodes and 4 spare devices are removed.
+The details can be found in file 'E:\SCT\ADS_wrk\data\.\Sau_PHTK_data\spare_removal.txt'.
+
+
+SP SP1[1] <BJTPNP:Sau PHTK:schematic>   freq=(0 Hz->10 GHz)
+Warning detected by hpeesofsim during SP analysis `SP1'.
+    Data in the Touchstone file `E:/SCT/BFP/S2P/BFP760_VCE_2.0V_IC_22mA.s2p'
+    does not cover the requested value of `freq'.
+    Therefore, the required data was obtained by extrapolation.
+
+
+Resource usage:
+  Total stopwatch time     =     0.51 seconds.
+

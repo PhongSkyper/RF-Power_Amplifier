@@ -1,0 +1,76 @@
+
+
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD300_B1_02LRH (Bi-directional TVS diode)
+;   Version 1.0 / 2014-02-28
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD300_B1_02LRH
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - 8/20us IEC61000-4-5 Surge clamping data (room temperature).
+;   The model includes the Surge clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2014 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD300_B1_02LRH ( _node1 _node2)
+;
+esd300_b1_02lrh_die:x1 _node1 _node11
+L:ls1 _node11 _node2 L=400e-12
+;
+end esd300_b1_02lrh
+define esd300_b1_02lrh_die ( _node1 _node2)
+;
+;                                   o 1
+;                                   |
+;                                   |
+;                              o----o---o
+;                              |        |
+;                             ---z     ---
+;                             / \ DZ1  \ /DT1
+;                             ---      ---
+;                              |        |
+;                              |        |
+;                              o--------o
+;                              |        |
+;                             ---      ---
+;                             \ / DZ2  / \DT2
+;                             ---z     ---
+;                              |        |
+;                              |        |
+;                              o----o---o
+;                                   |
+;                                   |
+;                                   o 2
+;
+;DZ  Zener diode conducting the Surge pulse
+;DT  Tunnel current of the Zener diode
+;
+dz1:ddz1 _node12 _node1 Mode=1
+dz2:ddz2 _node12 _node2 Mode=1
+dt1:ddt1 _node1 _node12 Mode=1
+dt2:ddt2 _node2 _node12 Mode=1
+model dz1 Diode Is=5e-015 N=1 Rs=0.149 Bv=4 Ibv=0.001 Cjo=2.5e-012 Vj=2 M=0.1 Fc=0.25 Tt=1.2e-005 \
+      Eg=1.16 Xti=3 Tnom=25
+model dz2 Diode Is=1.835e-014 N=1 Rs=0.149 Bv=4 Ibv=0.001 Cjo=2.5e-012 Vj=2 M=0.1 Fc=0.25 Tt=1.1e-005 \
+      Eg=1.16 Xti=3 Tnom=25
+model dt1 Diode Is=1.582e-010 N=33.04 Rs=0 Bv=50 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=18.66 \
+      Xti=3 Tnom=25
+model dt2 Diode Is=1.347e-010 N=33.04 Rs=0 Bv=50 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=21.99 \
+      Xti=3 Tnom=25
+end esd300_b1_02lrh_die
+
+
+
+

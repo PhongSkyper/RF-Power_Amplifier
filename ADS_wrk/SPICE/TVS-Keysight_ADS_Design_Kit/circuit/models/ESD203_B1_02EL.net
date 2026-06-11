@@ -1,0 +1,86 @@
+;************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD203_B1_02EL (Bi-directional TVS diode)
+;   Version 1.0 / 2014-02-25
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD203_B1_02EL
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkely Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (temperature dependent)
+;       - capacitance(voltage) data (1 MHz, room temperature)
+;       - S-Parameter data (0V bias, room temperature)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2014 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD203_B1_02EL ( _node1 _node2)
+esd203_b1_02el_die:x1 _node1 _node11
+L:l1 _node11 _node12 L=4e-010
+esd203_b1_02el_die:x2 _node2 _node12
+;
+end esd203_b1_02el
+define esd203_b1_02el_die ( _node1 _node2)
+;
+;                                       o 1
+;                                       |
+;                                       |
+;                              o--------o--------o
+;                              |        |        |
+;                             ---z     ---z     ---
+;                             / \ DHC1 / \ DZ1  \ /DT1
+;                             ---      ---      ---
+;                              |        |        |
+;                              |        |        |
+;                              o--------o--------o
+;                              |        |        |
+;                             ---      ---      ---
+;                             \ / DHC2 \ / DZ2  / \DT2
+;                             ---z     ---z     ---
+;                              |        |        |
+;                              |        |        |
+;                              o--------o--------o
+;                                       |
+;                                       |
+;                                       o 2
+;
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+;DHC  Diode to model the breakdown & clamping characteristics of the device in ESD regime
+;
+dz1:ddz1 _node12 _node1 Mode=1
+dz2:ddz2 _node12 _node2 Mode=1
+dt1:ddt1 _node1 _node12 Mode=1
+dt2:ddt2 _node2 _node12 Mode=1
+dhc1:ddhc1 _node12 _node1 Mode=1
+dhc2:ddhc2 _node12 _node2 Mode=1
+R:rconv1 _node1 _node12 R=2e13
+R:rconv2 _node2 _node12 R=2e13
+;c1 24 23 450f
+;r1 24 23 600
+model dz1 Diode Is=1e-013 N=1 Rs=0.5871 Bv=50 Ibv=0.001 Cjo=2.85e-011 Vj=0.65 M=0.4 Fc=0.5 \
+      Tt=0 Eg=1.16 Xti=1 Tnom=25
+model dz2 Diode Is=1e-013 N=1 Rs=1 Bv=50 Ibv=0.001 Cjo=2.12e-011 Vj=0.47 M=0.26 Fc=0.5 Tt=0 \
+      Eg=1.16 Xti=1 Tnom=25
+model dt1 Diode Is=6e-013 N=39 Rs=0 Bv=50 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=38 Xti=3 \
+      Tnom=25
+model dt2 Diode Is=1.1e-012 N=52 Rs=0 Bv=50 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=52 Xti=3 \
+      Tnom=25
+model dhc1 Diode Is=5e-015 N=1 Rs=0.14 Bv=5.7 Ibv=1e-006 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=1.16 \
+      Xti=3 Tnom=25
+model dhc2 Diode Is=5e-015 N=1 Rs=0.012 Bv=5.7 Ibv=1e-006 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=1.16 \
+      Xti=3 Tnom=25
+end esd203_b1_02el_die
+
+
+
+

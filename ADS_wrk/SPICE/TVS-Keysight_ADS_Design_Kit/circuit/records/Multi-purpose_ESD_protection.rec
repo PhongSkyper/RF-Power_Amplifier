@@ -1,0 +1,221 @@
+<?xml version="1.0" ?>
+<COMPONENTS>
+
+   <COMPONENT>
+      <NAME>ESD200_B1_CSP0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-16kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a304436c50b180136de5da9090f84</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD202_B1_CSP01005</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=6.5pF typ Vesd=+/-12kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=5546d4624cb7f111014d430b56fe1aa7</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD203_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443e16edbb013e175cade802cf</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD203_B1_02ELS</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-12V C=6.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443e78f08a013e7f61479f1000</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD204_B1_02EL</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443e20cea9013e30e75b57129a</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD204_B1_02ELS</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=-8/14V C=4.0pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443acf32da013adaca20051565</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD205_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=4.0pF typ Vesd=+/-20kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a3044420f7ea2014222cf31ac182c</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD206_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443ee50832013ef09f62602020</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD206_B1_02ELS</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443e78f08a013e7f614abf1001</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD206_B1_02V</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, SC79 package, Key parameters: Vrwm=+/-5.5V C=13.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443db1bb4a013db22a04110050</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD207_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443e16edbb013e175cb3bf02d0</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD207_B1_02ELS</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=14.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443dd58b4c013dd9a0b31805ac</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD208_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443fe80e35013ff63867ca2350</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD208_B1_02ELS</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.0pF typ Vesd=+/-20kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443f763e1b013f85e9191125fc</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD217_B1_02EL</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-19 package, Key parameters: Vrwm=-8/14V C=8.5pF typ Vesd=+/-25kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=5546d462455feb5301456aa67619687a</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD218_B1_02EL</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a304443537c4e01438b4716e15085</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD218_B1_02ELS</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, TSSLP-2-4 package, Key parameters: Vrwm=+/-24V C=2.5pF typ Vesd=+/-18kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30444463ad6d014464f785a801da</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD221_U1_02EL</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Multi-purpose ESD protection, TSLP-2-20 package, Key parameters: Vrwm=5.3V C=35.0pF typ Vesd=+/-25kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a304443537c4e01438b4717695087</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD231_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=3.5pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=5546d462501ee6fd015023aea77733af</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD233_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-5.5V C=33.0pF typ Vesd=+/-19kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD237_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-1 package, Key parameters: Vrwm=+/-8V C=7.0pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=5546d46255a50e820155bff95b9c58d4</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD241_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-3.3V C=6.5pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD242_B1_W01005</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-3.3V C=6pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD245_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-5.5V C=5.8pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD246_B1_W01005</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-2 package, Key parameters: Vrwm=+/-5.5V C=5.5pF typ Vesd=+/-15kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD249_B1_W0201</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Multi-purpose ESD protection, WLL-2-3 package, Key parameters: Vrwm=+/-18V C=4.2pF typ Vesd=+/-16kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>URL_read_error</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD24VS2U</NAME>
+      <DESCRIPTION>2-line uni-directional TVS array, Multi-purpose ESD protection, SOT23 package, Key parameters: Vrwm=24.0V C=48.0pF typ Vesd=+/-30kV max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30441355314b01136391f452014f</URL>
+   </COMPONENT>
+
+</COMPONENTS>
+

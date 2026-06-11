@@ -1,0 +1,79 @@
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD246_B1_W01005 (Bi-directional TVS diode)
+;   Version 1.1 / 2017-03-23
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD246_B1_W01005
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data at RT
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - S-Parameter data (0V bias, 10 MHz - 20 GHz, room temperature)
+;       - 100ns pos/neg TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2017 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD246_B1_W01005 ( _node1 _node2)
+L:l1 _node1 _node11 L=60p
+C:c1 _node1 _node2 C=500f
+esd246_b1_w01005_unidir:x1 _node11 _node12
+esd246_b1_w01005_unidir:x2 _node2 _node12
+;
+end esd246_b1_w01005
+define esd246_b1_w01005_unidir ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                   o--------o-----------o
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   o--------|           |
+;                   |        |           |
+;                  ---z     ---         ---
+;                  \ / DZ   / \DT       \ / DHC
+;                  ---      ---         ---
+;                   |        |           |
+;                   |        |           |
+;                   o--------o-----------o
+;                            |
+;                            |
+;                            o 2
+;
+;DZ  Zener diode
+;DT  Tunnel current of the Zener diode
+;DHC Diode to model the high current ESD (TLP) behavior
+dz:d1 _node1 _node2 Mode=1
+dt:d2 _node2 _node1 Mode=1
+dhc:d3 _node1 _node2 Mode=1
+;
+model dz Diode Is=1e-013 N=1.0 Rs=0.051 Bv=5.5 Ibv=5 Cjo=0 Vj=0.8 M=0.08 Fc=0.5 Tt=0 Eg=0.11 \
+      Xti=3 Tnom=25
+;
+model dt Diode Is=6e-012 N=300 Rs=0.13 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5197 Tt=0 Eg=140 \
+      Xti=3 Tnom=25
+;
+model dhc Diode Is=1e-014 N=50 Rs=0.5 Bv=5.5 Ibv=0.001 Cjo=9.605e-012 Vj=0.75 M=0.3 Fc=0.1739 \
+      Tt=0 Eg=0.11 Xti=3 Tnom=25
+;
+end esd246_b1_w01005_unidir
+
+
+
+

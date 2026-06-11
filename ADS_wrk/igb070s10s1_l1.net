@@ -1,0 +1,508 @@
+; Translated with ADS Netlist Translator (*) 510.shp Jul 22 2019
+;
+;Mapping SPICE functions file to the Netlist
+#ifndef SPCFUNCTIONS_FILE
+#define SPCFUNCTIONS_FILE
+#include "$HPEESOF_DIR/links/spice/spicefunctions.net"
+#endif
+;
+;****************************************************************
+; INFINEON Power Transistors *
+; Content: SPICE Model Library *
+; Device: CoolGaN *
+; Model Types: L1 L3 *
+; Technology: CoolGaN G3 100V *
+; Date and time: 12.12.2024 11:27:47 *
+; Version: 1202 *
+;****************************************************************
+; *
+; The models for Infineon Power MOSFET are evaluated with *
+; SIMetrixTM-SPICE simulator. The Infineon Power MOSFET models *
+; are tested, verified and provided in SPICE simulation code. *
+; *
+; Infineon | Terminals | Usage suggestion *
+; Level | | *
+; ------------------------------------------------------------- *
+; L0 | G, D, S | General electrical simulations/ whole *
+; | | application circuits. *
+; ------------------------------------------------------------- *
+; L1 | G, D, S | Transient, switching losses and *
+; | | efficiency analyses. Behavior of *
+; | | device over full temperature range. *
+; ------------------------------------------------------------- *
+; L2 | G, D, S, | Same as L1 but with individual device *
+; | Tj, Tcase | temperature. This model is not *
+; | | supported because it is covered by *
+; | | L3-model. *
+; ------------------------------------------------------------- *
+; L3 | G, D, S, | Self-heating effects, modeling of heat *
+; | Tj, Tcase | flow including thermal models of *
+; | | application. *
+; *
+;****************************************************************
+; Detailed Informations: *
+; *
+; The model files are available on the Infineon web page: *
+; http://www.infineon.com *
+; *
+; This library contains models of the following INFINEON *
+; CoolGaN transistors: *
+; *
+; CoolGaN G3 100V *
+; IGC033S101 IGC033S10S1 IGB110S101 *
+; IGB110S10S1 IGB070S10S1 *
+; *
+;****************************************************************
+;*********************************************************************
+;*********************** L3 TECHNOLOGY MODEL *************************
+;*********************************************************************
+define gan_100_gan_var ( dd g s0 tj)
+parameters  a=1 dvth=0 dr=0 dgfs=0 inn=1 unn=1 rmax=1 gmin=1 rs=1 rp=1 dc=0\
+    rm=1e-06
+ b0=7.8*2.35
+ d0=200m
+ d1=1
+ p00=35*0.18
+ p01=-33m*-0.3
+ p02=0
+ mubet=1.7*1.65
+ fbet=200m
+ fpar53=2.38*1.12
+ fpar54=300u*-6.6
+ dvgs=-1
+ dk=50m*1.8
+ x0=9*0.4
+ rdoff=-1.381e-3
+ rd=25.16e-3
+ aoff=-0.81
+ fpar63=435m
+ fpar60=3.62
+ rsg=5m
+ rda=rdoff+rd/(a-aoff)
+ gl1=0
+ gl2=20p
+ gl3=5
+ gl4=450m
+ gltc1=1.2
+ gltc2=280m
+ gltc3=0
+ rgsd=16.7
+ rgdd=16.7
+ fpar37=85.8u
+ fpar39=298
+ fpar38=273
+ f3=152p*0.89
+ f3c=-330p
+ f3d=100p
+ f3e=150p
+ ps1=20p*1.2
+ ps2=-122m
+ ps5=0.8p*0.8
+ ps6=0.5p*0.8
+ ps7=0
+ pc0=0
+ qs6=24.2p*1.6
+ q80=629p*1.2
+ q81=24.4p
+ q82=48.6p
+ qs1=5.85p*1.2
+ qs2=31p*1.0
+ qs3=-34.41m
+ qs4=85.7p*0.6
+ qs5=-28.94m
+ f2r=1.2
+ x1=(q80-q81)/q82
+ x2=q80/q82
+ z1=-f3c/f3e
+ z2=(f3d-f3c)/f3e
+ vmin=2.02
+ vmax=3.12
+ dcmax=330m
+ vth=fpar53+(vmax-fpar53)*limit_warn(dvth,0,1)-(vmin-fpar53)*limit_warn(dvth,-1,0)
+ drs=rsg/a
+ q1=1/(a*b0*((unn-inn*(rs+drs))-fpar53)*(p00+(p01+p02*fpar39)*fpar39))
+ drd=rda+(if(dvth==0) then (limit_warn(dr,0,1)*max(rmax-q1/(1-x0*inn*q1)-rda-drs-rs-rp,0)) else (0) endif)
+ dc1=1+dcmax*limit_warn(dc,0,1)
+ dc2=1+dcmax*limit_warn(dc,0,1)
+ cgs0=f3*a*dc1
+ cgs3=f3d*a*dc1
+ cds1=qs6*a*dc1
+ cds5=qs1*a*dc1
+ cds6=(a*qs2*(1+f2r/sqrt(a)))*dc1
+ cds7=qs4*a*dc1
+ cds8=q80*a*dc1
+ cdg1=(a*ps1*(1+pc0*sqrt(a)))*dc2
+ cdg3=(ps5*a+ps6)*dc2
+ fpar85(t)=a*b0*((1-fbet)*(fpar39/t)^mubet+fbet)
+ st(t)=1/(p00+(p01+p02*t)*t)
+ vt(t)=vth-fpar54*(t-fpar39)
+ dvx(t)=((vt(t)-dvgs)*st(t)-vt(t)*(st(t)+dk))/dk
+ h0(z)=1+limit_warn(z,0,1)^2*(2*limit_warn(z,0,1)-3)
+ h1(g,d)=(if(d<0) then ((1-h0((-d)/d1))*d0+(g-d)) else (g) endif)
+ h2(g,t)=(g+h0(g+dvx(t))*dvgs-vt(t))/(st(t)+h0(g+dvx(t))*dk)
+ ich(d,g,t)=fpar85(t)*(if(h2(g,t)>30) then (h2(g,t)) else (ln(1+exp(h2(g,t)))) endif)*d/(1+x0*d)
+ gl1t(t)=gl1*exp((t/fpar39-1)/(fpar37*t)*gltc1)
+ gl2t(t)=gl2*exp((t/fpar39-1)/(fpar37*t)*gltc2)
+ igl(x,t)=a*(gl1t(t)*(exp(x/(gl3*(1+gltc3*(t-fpar39))))-1)+gl2t(t)*(exp(x/(gl4*(1+gltc3*(t-fpar39))))-1))
+ q01(uds)=a*(limit_warn(uds,x1,x2)*(q80-q82/2*limit_warn(uds,x1,x2))+min(uds-x1,0)*q81-max(x1,0)*(q80-q81)/2)
+ q05(ugs)=a*(f3e/2*max(min(ugs,z2)-z1,0)^2+f3d*max(ugs-z2,0))/cgs3
+V_Source:vs dd d1 Vdc=0
+SDD:g_rd d1 d tj 0 I[1,0]=_v1/(fpar63*drd+(1-fpar63)*drd*((limit_warn(_v2,-200,999)+fpar38)/fpar39)^fpar60) \
+      I[2,0]=0
+V_Source:vd01 d d0 Vdc=0
+SDD:g_chan d0 s g s tj 0 I[1,0]=hspice_sgn(_v1)*ich(abs(_v1),h1(_v2,_v1),fpar38+limit_warn(_v3,-200,999)) \
+      I[2,0]=0 I[3,0]=0
+V_Source:vs01 s s1 Vdc=0
+SDD:g_rs s1 s0 tj 0 I[1,0]=_v1/(rm+fpar63*drs+(1-fpar63)*drs*((limit_warn(_v2,-200,999)+fpar38)/fpar39)^fpar60) \
+      I[2,0]=0
+SDD:g_gsd g gs tj 0 I[1,0]=igl(min(_v1,10),fpar38+limit_warn(_v2,-200,999)) I[2,0]=0
+R:rgs gs s1 R=rgsd/a
+SDD:g_gdd g gd tj 0 I[1,0]=igl(min(_v1,10),fpar38+limit_warn(_v2,-200,999)) I[2,0]=0
+R:rgd gd d R=rgdd/a
+C:c_cgs g s C=cgs0
+SDD:e_egs3 g e2 g s F[1,0]=(_v2-q05(_v2))-_v1 I[2,0]=0
+C:c_cgs3 e2 s C=cgs3
+C:c_cds1 d s C=cds1
+C:c_cds5 d s C=cds5
+SDD:e_eds6 d edep6 d s F[1,0]=((if(qs3==0) then (0) else (_v2-(exp(qs3*max(_v2,0))-1)/min(qs3,-1u)-min(_v2,0)) endif))-_v1 \
+      I[2,0]=0
+C:c_cds6 edep6 s C=cds6
+SDD:e_eds7 d edep7 d s F[1,0]=((if(qs5==0) then (0) else (_v2-(exp(qs5*max(_v2,0))-1)/min(qs5,-1u)-min(_v2,0)) endif))-_v1 \
+      I[2,0]=0
+C:c_cds7 edep7 s C=cds7
+SDD:e_eds8 d edep8 d s F[1,0]=(_v2-q01(_v2)/cds8)-_v1 I[2,0]=0
+C:c_cds8 edep8 s C=cds8
+SDD:e_edg1 d ox1 d g F[1,0]=((if(ps2==0) then (0) else (_v2-(exp(ps2*max(_v2,0))-1)/min(ps2,-1u)-min(_v2,0)) endif))-_v1 \
+      I[2,0]=0
+C:c_cdg1 ox1 g C=cdg1
+C:c_cdg3 d g C=cdg3
+R:rpar1 d1 d R=1k
+R:rpar2 d0 s R=100M
+R:rpar3 s1 s0 R=1k
+R:rpar4 g gs R=5G
+R:rpar5 g gd R=5G
+SDD:g_th 0 tj d1 d d0 s s1 s0 gs s1 g s1 gd d g d I[1,0]=_c1*_v2+_c2*_v3+_c3*_v4+_v5/(rgsd/a)*_v6+_v7/(rgdd/a)*_v8 \
+      I[2,0]=0 I[3,0]=0 I[4,0]=0 I[5,0]=0 I[6,0]=0 I[7,0]=0 I[8,0]=0 C[1]="vs" C[2]="vd01" \
+      C[3]="vs01"
+end gan_100_gan_var
+;*********************************************************************
+;*********************************************************************
+define igc033s101_l1 ( drain gate source)
+parameters  dvth=0 drdson=0
+ rs=2.83e-05
+ rg=1
+ rdp=2.62e-05
+ ls=5.63e-12
+ ld=5.89e-12
+ lg=6.58e-11
+ fpar40=8.247
+ inn=1.00e+00*8.247
+ unn=1.00e+01
+ rmax=3.30e-03
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+0.00e+00 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=0
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+SDD:e1 tj w F[1,0]=(temp)-_v1
+R:r1 w 0 R=1u
+end igc033s101_l1
+;*******************************************************************************
+define igc033s101_l3 ( drain gate source tj tcase)
+parameters  dvth=0 drdson=0 zthtype=0
+ rs=2.83e-05
+ rg=1
+ rdp=2.62e-05
+ ls=5.63e-12
+ ld=5.89e-12
+ lg=6.58e-11
+ fpar40=8.247
+ inn=1.00e+00*8.247
+ unn=1.00e+01
+ rmax=3.30e-03
+ lzth=limit_warn(zthtype,0,1)
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+0.00e+00 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=1
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+C:c_czth1 tj 0 C=472.447u/(1+0.5*lzth)
+C:c_czth2 0 _node1 C=1.2305m/(1+0.5*lzth)
+C:c_czth3 0 _node2 C=2.72833m/(1+0.5*lzth)
+C:c_czth4 0 _node3 C=6.45411m/(1+0.5*lzth)
+C:c_czth5 0 _node4 C=24.0717m/(1+0.5*lzth)
+R:r_rth1 tj _node1 R=24.1124m*(1+0.5*lzth)
+R:r_rth2 _node1 _node2 R=69.3824m*(1+0.5*lzth)
+R:r_rth3 _node2 _node3 R=87.028m*(1+0.5*lzth)
+R:r_rth4 _node3 _node4 R=850.97m*(1+0.5*lzth)
+R:r_rth5 _node4 tcase R=850.97m*(1+0.5*lzth)
+end igc033s101_l3
+;*******************************************************************************
+define igc033s10s1_l1 ( drain gate source)
+parameters  dvth=0 drdson=0
+ rs=2.83e-05
+ rg=1
+ rdp=2.62e-05
+ ls=5.63e-12
+ ld=5.89e-12
+ lg=6.58e-11
+ fpar40=8.247
+ inn=1.00e+00*8.247
+ unn=1.00e+01
+ rmax=3.30e-03
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+0.00e+00 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=0
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+SDD:e1 tj w F[1,0]=(temp)-_v1
+R:r1 w 0 R=1u
+end igc033s10s1_l1
+;*******************************************************************************
+define igc033s10s1_l3 ( drain gate source tj tcase)
+parameters  dvth=0 drdson=0 zthtype=0
+ rs=2.83e-05
+ rg=1
+ rdp=2.62e-05
+ ls=5.63e-12
+ ld=5.89e-12
+ lg=6.58e-11
+ fpar40=8.247
+ inn=1.00e+00*8.247
+ unn=1.00e+01
+ rmax=3.30e-03
+ lzth=limit_warn(zthtype,0,1)
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+0.00e+00 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=1
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+C:c_czth1 tj 0 C=535.834u/(1+0.5*lzth)
+C:c_czth2 0 _node1 C=1.51556m/(1+0.5*lzth)
+C:c_czth3 0 _node2 C=4.02704m/(1+0.5*lzth)
+C:c_czth4 0 _node3 C=10.3772m/(1+0.5*lzth)
+C:c_czth5 0 _node4 C=19.7254m/(1+0.5*lzth)
+R:r_rth1 tj _node1 R=29.9067m*(1+0.5*lzth)
+R:r_rth2 _node1 _node2 R=86.8230m*(1+0.5*lzth)
+R:r_rth3 _node2 _node3 R=121.267m*(1+0.5*lzth)
+R:r_rth4 _node3 _node4 R=814.094m*(1+0.5*lzth)
+R:r_rth5 _node4 tcase R=814.096m*(1+0.5*lzth)
+end igc033s10s1_l3
+;*******************************************************************************
+;*********************************************************************
+;*********************************************************************
+define igb110s101_l1 ( drain gate source)
+parameters  dvth=0 drdson=0
+ rs=1.09e-04
+ rg=0.6
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=2.561
+ inn=1.00e+00*2.561
+ unn=1.00e+01
+ rmax=1.10e-02
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+3.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=0
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+SDD:e1 tj w F[1,0]=(temp)-_v1
+R:r1 w 0 R=1u
+end igb110s101_l1
+;*******************************************************************************
+define igb110s101_l3 ( drain gate source tj tcase)
+parameters  dvth=0 drdson=0 zthtype=0
+ rs=1.09e-04
+ rg=0.6
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=2.561
+ inn=1.00e+00*2.561
+ unn=1.00e+01
+ rmax=1.10e-02
+ lzth=limit_warn(zthtype,0,1)
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+3.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=1
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+C:c_czth1 tj 0 C=162.065u/(1+0.5*lzth)
+C:c_czth2 0 _node1 C=218.777u/(1+0.5*lzth)
+C:c_czth3 0 _node2 C=689.384u/(1+0.5*lzth)
+C:c_czth4 0 _node3 C=3.00773m/(1+0.5*lzth)
+C:c_czth5 0 _node4 C=10.9897m/(1+0.5*lzth)
+R:r_rth1 tj _node1 R=41.3906m*(1+0.5*lzth)
+R:r_rth2 _node1 _node2 R=94.5483m*(1+0.5*lzth)
+R:r_rth3 _node2 _node3 R=288.204m*(1+0.5*lzth)
+R:r_rth4 _node3 _node4 R=2.52456*(1+0.5*lzth)
+R:r_rth5 _node4 tcase R=2.52456*(1+0.5*lzth)
+end igb110s101_l3
+;*******************************************************************************
+define igb110s10s1_l1 ( drain gate source)
+parameters  dvth=0 drdson=0
+ rs=1.09e-04
+ rg=0.6
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=2.561
+ inn=1.00e+00*2.561
+ unn=1.00e+01
+ rmax=1.10e-02
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+3.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=0
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+SDD:e1 tj w F[1,0]=(temp)-_v1
+R:r1 w 0 R=1u
+end igb110s10s1_l1
+;*******************************************************************************
+define igb110s10s1_l3 ( drain gate source tj tcase)
+parameters  dvth=0 drdson=0 zthtype=0
+ rs=1.09e-04
+ rg=0.6
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=2.561
+ inn=1.00e+00*2.561
+ unn=1.00e+01
+ rmax=1.10e-02
+ lzth=limit_warn(zthtype,0,1)
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+3.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=1
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+C:c_czth1 tj 0 C=182.752u/(1+0.5*lzth)
+C:c_czth2 0 _node1 C=278.692u/(1+0.5*lzth)
+C:c_czth3 0 _node2 C=911.432u/(1+0.5*lzth)
+C:c_czth4 0 _node3 C=4.6257m/(1+0.5*lzth)
+C:c_czth5 0 _node4 C=10.2984m/(1+0.5*lzth)
+R:r_rth1 tj _node1 R=52.4927m*(1+0.5*lzth)
+R:r_rth2 _node1 _node2 R=120.792m*(1+0.5*lzth)
+R:r_rth3 _node2 _node3 R=364.568m*(1+0.5*lzth)
+R:r_rth4 _node3 _node4 R=2.45045*(1+0.5*lzth)
+R:r_rth5 _node4 tcase R=2.45045*(1+0.5*lzth)
+end igb110s10s1_l3
+;*******************************************************************************
+;*********************************************************************
+;*********************************************************************
+define igb070s10s1_l1 ( drain gate source)
+parameters  dvth=0 drdson=0
+ rs=1.09e-04
+ rg=0.4
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=4.68
+ inn=1.00e+00*4.68
+ unn=1.00e+01
+ rmax=7.00e-03
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+5.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=0
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+SDD:e1 tj w F[1,0]=(temp)-_v1
+R:r1 w 0 R=1u
+end igb070s10s1_l1
+;*******************************************************************************
+define igb070s10s1_l3 ( drain gate source tj tcase)
+parameters  dvth=0 drdson=0 zthtype=0
+ rs=1.09e-04
+ rg=0.4
+ rdp=8.30e-05
+ ls=1.84e-11
+ ld=1.81e-11
+ lg=6.69e-11
+ fpar40=4.68
+ inn=1.00e+00*4.68
+ unn=1.00e+01
+ rmax=7.00e-03
+ lzth=limit_warn(zthtype,0,1)
+gan_100_gan_var:x1 dd g s tj a=fpar40 dvth=dvth+5.00e-01 dr=drdson inn=inn unn=unn rmax=rmax \
+      rs=rs rdp=rdp heat=1
+L:l_ld drain ldrd L=ld
+R:r_ld drain ldrd R=10
+R:r_rd dd ldrd R=rdp
+L:l_ls source lsrs L=ls
+R:r_ls source lsrs R=10
+R:r_rs s lsrs R=rs
+L:l_lg gate lgrg L=lg
+R:r_lg gate lgrg R=10
+R:r_rg lgrg g R=rg
+C:c_czth1 tj 0 C=187.638u/(1+0.50*lzth)
+C:c_czth2 0 _node1 C=437.607u/(1+0.50*lzth)
+C:c_czth3 0 _node2 C=1.28181m/(1+0.50*lzth)
+C:c_czth4 0 _node3 C=5.38491m/(1+0.50*lzth)
+C:c_czth5 0 _node4 C=16.3993m/(1+0.50*lzth)
+R:r_rth1 tj _node1 R=50.9202m*(1+0.50*lzth)
+R:r_rth2 _node1 _node2 R=156.403m*(1+0.50*lzth)
+R:r_rth3 _node2 _node3 R=334.305m*(1+0.50*lzth)
+R:r_rth4 _node3 _node4 R=994.912m*(1+0.50*lzth)
+R:r_rth5 _node4 tcase R=2.19493*(1+0.50*lzth)
+end igb070s10s1_l3
+;*******************************************************************************

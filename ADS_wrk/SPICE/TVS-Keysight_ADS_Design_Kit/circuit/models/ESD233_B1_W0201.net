@@ -1,0 +1,84 @@
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD233_B1_W0201 (Bi-directional TVS diode)
+;   Version 1.0 / 2017-03-15
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD233_B1_W0201
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data at RT
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - S-Parameter data (0V, <=18 GHz, room temperature)
+;       - 100ns pos/neg TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2017 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD233_B1_W0201 ( _node1 _node2)
+L:l1 _node1 _node11 L=18p
+C:c1 _node1 _node2 C=500f
+esd233_b1_w0201_unidir:x1 _node11 _node12
+esd233_b1_w0201_unidir:x2 _node2 _node12
+;
+end esd233_b1_w0201
+define esd233_b1_w0201_unidir ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                   o--------o-----------o
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   |                    |
+;                   o--------|           |
+;                   |        |           |
+;                  ---z     ---         ---
+;                  \ / DZ   / \DT&DTH   \ / DHC
+;                  ---      ---         ---
+;                   |        |           |
+;                   |        |           |
+;                   o--------o-----------o
+;                            |
+;                            |
+;                            o 2
+;
+;DZ  Zener diode
+;DT  Tunnel current of the Zener diode
+;DTH Tunnel current of the Zener diode, higher bias
+;DHC Diode to model the high current ESD (TLP) behavior
+dz:d1 _node1 _node2 Mode=1
+dt:d2 _node2 _node1 Mode=1
+dth:d3 _node2 _node1 Mode=1
+dhc:d4 _node1 _node2 Mode=1
+;
+model dz Diode Is=1e-013 N=1 Rs=0.098 Bv=8.6 Ibv=1 Cjo=0 Vj=0.8 M=0.08 Fc=0.5 Tt=0 Eg=0.11 Xti=3 \
+      Tnom=25
+;
+model dt Diode Is=7e-012 N=50 Rs=0.13 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5197 Tt=0 Eg=20 \
+      Xti=3 Tnom=25
+;
+model dth Diode Is=1.5e-015 N=17 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5197 Tt=0 Eg=13 \
+      Xti=3 Tnom=25
+;
+model dhc Diode Is=1e-013 N=50 Rs=0.5 Bv=9.2 Ibv=0.001 Cjo=6.713e-011 Vj=0.35 M=0.27 Fc=0.24 \
+      Tt=0 Eg=1.11 Xti=3 Tnom=25
+;
+end esd233_b1_w0201_unidir
+
+
+
+

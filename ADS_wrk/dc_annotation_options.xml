@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<dc_annotation_options>
+ <options cell="Tài liệu Studocu" ToggleVoltage="true" view="schematic" library="BJTPNP"/>
+ <options cell="0911" ToggleCurrent="true" ToggleVoltage="true" view="schematic" library="BJTPNP"/>
+ <options cell="GTUmax" ToggleVoltage="true" ToggleCurrent="true" view="schematic" library="BJTPNP"/>
+ <options cell="PAE PA" ToggleVoltage="true" ToggleCurrent="true" view="schematic" library="BJTPNP"/>
+</dc_annotation_options>

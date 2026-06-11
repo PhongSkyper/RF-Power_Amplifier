@@ -1,0 +1,10 @@
+# ADS backup files
+*~
+*.dds~
+# Log files
+*.log
+simLog.*
+# Windows cache
+Thumbs.db
+# ADS states
+*.wrkstate

@@ -1,0 +1,8 @@
+create_item("CG02H004","Biasing Network FET","DA_FETBias",16,-1,"FETBias.bmp","Component Parameters",NULL,"%d:%t %# %44?0%:%31?%C%:_net%c%;%;%e %b%r%8?%29?%:%30?%p %:%k%?[%1i]%;=%p %;%;%;%e%e","CG02H004","%t%b%r%38?%:\n%39?all_parm%A%:%30?%s%:%k%?[%1i]%;=%s%;%;%;%e%e%;","FETBias",3,NULL,0,
+create_parm("DeviceType","Transistor Channel Type",134656,"DA_FETBiasTTypeFormSet",-1,prm("DA_FETBiasNForm")),
+create_parm("Vds","Desired Drain-Source Bias Voltage",66048,"StdFormSet",9,prm("StdForm","5 V")),
+create_parm("Id","Desired Drain Bias Current",66048,"StdFormSet",10,prm("StdForm","10 mA")),
+create_parm("Vdd","Supply Voltage Level",66048,"StdFormSet",9,prm("StdForm","6 V")),
+create_parm("Vt","Threshold Voltage: Id = K*(Vgs - Vt)^2",66048,"StdFormSet",9,prm("StdForm","-1 V")),
+create_parm("K","Device Transconductance (A/V^2): Id = K*(Vgs - Vt)^2",66048,"StdFormSet",-1,prm("StdForm","1e-2")),
+create_parm("Vgs","Gate-Source Voltage to Obtain Desired Drain Current",66048,"StdFormSet",9,prm("StdForm","")));

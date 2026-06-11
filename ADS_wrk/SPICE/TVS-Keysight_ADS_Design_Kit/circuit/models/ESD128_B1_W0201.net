@@ -1,0 +1,96 @@
+
+
+
+;************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD128_B1_W0201 (Bi-directional TVS diode)
+;   Version 1.0 / 2015-06-23
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD128_B1_W0201
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - S-Parameter data (0V bias, 300 kHz - 14 GHz room temperature)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model's tunneling current is unphysical for T > 130°C.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2015 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD128_B1_W0201 ( _node1 _node2)
+L:l1 _node1 _node11 L=10p
+C:c1 _node1 _node2 C=1f
+esd128_b1_w0201_unidir:x1 _node11 _node12
+esd128_b1_w0201_unidir:x2 _node2 _node12
+;
+end esd128_b1_w0201
+define esd128_b1_w0201_unidir ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                  o---------o---------------------o
+;                  |         |                     |
+;                  |        ---                    |
+;                  |        / \DS                  |
+;                  |        ---                    |
+;                  |         |                     |
+;                  |      24 o--------o            |
+;                  |         |        |            |
+;                  |         -        |            |
+;                  |        | |       |            |
+;                  |        | |      ---           |
+;                  |        | |      ---           |
+;                  |        | |       |            |
+;                  |         -    |---o            |
+;                  |         |    |   |            |
+;                  |      23 o----|  | | RMOD      |
+;                  |         |        |            |
+;                 ---       ---z      o 230       ---
+;                 \ / DF    \ / DZ   ---          \ / DHC
+;                 ---       ---      / \DT        ---
+;                  |         |       ---           |
+;                  |         |        |            |
+;                  o---------o--------o------------o
+;                            |
+;                            |
+;                            o 2
+;
+;DF  Diode modeling the forward mode
+;DS  Anti series diode to DZ reducing the capacitance
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+;DHC Diode to model the high current ESD (TLP) behavior
+ds:d1 _node24 _node1 Mode=1
+dz:d2 _node23 _node2 Mode=1
+dt:d3 _node2 _node230 Mode=1
+df:d4 _node1 _node2 Mode=1
+dhc:d5 _node1 _node2 Mode=1
+C:c1 _node24 _node23 C=1.3e-012
+R:r1 _node24 _node23 R=50
+rmod:r2 _node230 _node23 R=3e+012
+model rmod R_Model TC1=-0.019 TC2=0.0001 Tnom=25
+model df Diode Is=5e-016 N=1 Rs=0.28 Bv=100 Ibv=0.001 Cjo=5e-014 Vj=0.1854 M=0.6607 Fc=0.5 \
+      Tt=1e-007 Eg=0.11 Xti=3 Tnom=25
+model ds Diode Is=1e-016 N=1 Rs=1 Bv=100 Ibv=0.001 Cjo=1e-012 Vj=0.8 M=0.8128 Fc=0.5 Tt=2e-005 \
+      Eg=0.11 Xti=3 Tnom=25
+model dz Diode Is=1e-016 N=1 Rs=1 Bv=100 Ibv=1e-006 Cjo=1.9e-012 Vj=0.8 M=0.207 Fc=0.5 Tt=0 \
+      Eg=0.11 Xti=3 Tnom=25
+model dt Diode Is=9.947e-013 N=27 Rs=0 Bv=100 Ibv=0.001 Cjo=0 Vj=0.8 M=0.5 Fc=0.5 Tt=0 Eg=0.1 \
+      Xti=3 Tnom=25
+model dhc Diode Is=1e-018 N=1 Rs=0.8443 Bv=15.94 Ibv=0.001132 Cjo=1e-020 Tt=0 Eg=0.11 Xti=3 \
+      Tnom=25
+end esd128_b1_w0201_unidir
+
+
+
+

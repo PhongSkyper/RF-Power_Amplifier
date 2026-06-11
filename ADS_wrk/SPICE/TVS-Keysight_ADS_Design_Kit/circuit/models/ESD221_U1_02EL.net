@@ -1,0 +1,67 @@
+
+
+
+;*************************************************************************
+;
+;   SPICE model for Infineon TVS diode ESD221_U1_02EL (Uni-directional TVS diode)
+;   Version 1.0 / 2014-02-26
+;
+;   Usage: X<instancename> <pin1_node> <pin2_node> ESD221_U1_02EL
+;
+;   Pin1: Anode
+;   Pin2: Cathode
+;
+;   This model is using Berkeley Spice3 syntax
+;   Model parameters are extracted using Berkeley Spice3
+;
+;   The model is extracted using:
+;       - leakage current data (room temperature)
+;       - capacitance(voltage) data (1 MHz room temperature)
+;       - 100ns TLP data (room temperature).
+;   The model includes the ESD clamping behavior.
+;   The model does not include transient voltage overshoot effects,
+;       and does not include snap-back behavior.
+;
+;   Copyright (C) 2014 by Infineon Technologies AG, Neubiberg, Germany
+;       all rights reserved
+;************************************************************************
+
+Options gmin=1.0e-14 TNOM = 25  Imax= 100 Imelt= 100 
+
+define ESD221_U1_02EL ( _node1 _node2)
+;
+;
+esd221_u1_02el_die:x1 _node1 _node11
+;
+L:ls _node11 _node2 L=400e-12
+;
+end esd221_u1_02el
+define esd221_u1_02el_die ( _node1 _node2)
+;
+;                            o 1
+;                            |
+;                  o---------o
+;                  |         |
+;                 ---       ---
+;                 \ / DZ    / \  DT
+;                 ---       ---
+;                  |         |
+;                  |         |
+;                  o---------o
+;                            |
+;                            |
+;                            o 2
+;
+;DZ  Zener diode conducting the ESD pulse
+;DT  Tunnel current of the Zener diode
+dz:d2 _node1 _node2 Mode=1
+dt:d3 _node2 _node1 Mode=1
+model dz Diode Is=1.221e-014 N=1.2 Rs=0.27 Bv=6 Ibv=0.001 Cjo=3.75e-011 Vj=0.6 M=0.332 Fc=0.8 \
+      Tt=4e-008 Eg=1.16 Xti=3 Tnom=25
+model dt Diode Is=1.853e-010 N=25.13 Rs=20 Bv=50 Ibv=0.01 Cjo=0 Vj=1 M=0.5 Fc=0.5 Tt=1e-007 \
+      Eg=18 Xti=3 Tnom=25
+end esd221_u1_02el_die
+
+
+
+

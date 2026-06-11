@@ -1,0 +1,5 @@
+# Library Defs for Infineon_TVS design kit
+DEFINE Infineon_TVS_tech ./Infineon_TVS_tech
+ASSIGN Infineon_TVS_tech libMode readOnly
+DEFINE Infineon_TVS ./Infineon_TVS
+ASSIGN Infineon_TVS libMode readOnly

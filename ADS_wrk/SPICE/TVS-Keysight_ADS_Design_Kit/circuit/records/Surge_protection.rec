@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<COMPONENTS>
+
+   <COMPONENT>
+      <NAME>DSL70</NAME>
+      <DESCRIPTION>2-line uni/bi-directional TVS array, Surge protection, SOT143 package, Key parameters: Vrwm=+/-mV/50V C=2.5pF typ Isurge=27.0A max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a304413e272f40113f366e11d03d7</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD300_B1_02LRH</NAME>
+      <DESCRIPTION>1-line bi-directional TVS diode, Surge protection, TSLP-2-17 package, Key parameters: Vrwm=+/-3.3V C=1.0pF typ Isurge=20.0A max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a30443c91b1af013ca49444ef0f3d</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD307_U1_02N</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=10.0V C=270.0pF typ Isurge=34.0A max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=5546d46249cd10140149f5bd10001ea1</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>ESD311_U1_02N</NAME>
+      <DESCRIPTION>1-line uni-directional TVS diode, Surge protection, TSNP-2-2 package, Key parameters: Vrwm=15.0V C=210.0pF typ Isurge=28.0A max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a3044439484440143a01b09db333b</URL>
+   </COMPONENT>
+
+   <COMPONENT>
+      <NAME>TVS3V3L4U</NAME>
+      <DESCRIPTION>4-line uni-directional TVS array, Surge protection, SC74 package, Key parameters: Vrwm=3.3V C=2.0pF typ Isurge=20.0A max</DESCRIPTION>
+      <VENDOR>Infineon Technologies</VENDOR>
+      <LIBRARY>Infineon TVS</LIBRARY>
+      <URL>http://www.infineon.com/cms/en/product/productType.html?productType=db3a304431c8fbe10131dc4c52120893</URL>
+   </COMPONENT>
+
+</COMPONENTS>
+
